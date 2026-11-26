@@ -417,13 +417,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 @media (max-width: 860px) {
   #opening .op__one { padding-top: 5.5rem; }
-  #opening .op__plate { --plate: 100vw; border-radius: 0; }
+  #opening .op__plate { --plate: 100vw; border-radius: 0; padding-left: clamp(1rem, 4vw, 1.5rem); padding-right: clamp(1rem, 4vw, 1.5rem); }
   #opening .op__photo { top: -34%; }
-  #opening .op__title { font-size: min(4.6rem, (100vw - 2 * var(--space-1)) / (var(--len) * 0.52)); }
+  #opening .op__title { font-size: clamp(2rem, 8.5vw, 3.2rem); letter-spacing: -0.025em; line-height: 1.05; }
   #opening .op__side { grid-template-columns: 100%; }
   #opening .op__two { grid-template-columns: 100%; align-content: center; padding-top: 5rem; }
   #opening .op__window { aspect-ratio: 4 / 3.2; }
   #opening .op__facts div { grid-template-columns: 100%; gap: 0.2rem; }
+  #nav .nav__bar { height: 3.8rem; }
+  #nav .nav__menu { min-height: 2.3rem; padding: 0 1.1rem; font-size: 0.8rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #opening .op__intro { animation: op-settle 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
