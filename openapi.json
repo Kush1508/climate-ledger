@@ -1,0 +1,271 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Climate Ledger Institutional Carbon Accounting API",
+    "version": "3.0.0",
+    "description": "Deterministic, audit-grade carbon accounting API conforming to ISO 14064-1:2018 and GHG Protocol Corporate Standard. Provides real-time emission calculations, multi-country grid factors (CEA v22.0, AIB 2024, US EPA eGRID), Scope 3 spend-based EEIO conversions, and cryptographic audit seal generation. Developed in the KTH Innovation Ecosystem.",
+    "contact": {
+      "name": "Sonali — KTH Alumni & Energy Systems Researcher",
+      "email": "sonali@alumni.kth.se",
+      "url": "https://climate-ledger.example"
+    },
+    "license": {
+      "name": "MIT License",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3003",
+      "description": "Local Development / Testing Server"
+    },
+    {
+      "url": "https://climate-ledger.example",
+      "description": "Production Cloud Deployment"
+    }
+  ],
+  "paths": {
+    "/api/calculate/meter": {
+      "post": {
+        "summary": "Calculate discrete facility meter emission",
+        "description": "Calculates metric tonnes of CO2 equivalent (tCO2e) for a facility meter using statutory emission factors and unit cancellation.",
+        "operationId": "calculateMeterEmission",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeterCalculationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful calculation with mathematical lineage and citation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeterCalculationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/calculate/batch": {
+      "post": {
+        "summary": "Batch calculate multi-site facility inventory",
+        "description": "Aggregates an array of facility meters, calculating Scope 1, Scope 2 location/market-based, Scope 3 EEIO, and disaggregated gas masses (CO2, CH4, N2O, HFCs).",
+        "operationId": "calculateBatchInventory",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchInventoryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Consolidated inventory audit dossier",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchInventoryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/audit/seal": {
+      "post": {
+        "summary": "Generate ISO 14064-1 cryptographic seal",
+        "description": "Generates an immutable SHA-256 seal across project metadata, tabular meters, and auditor credentials, locking the inventory state against tampering.",
+        "operationId": "generateAuditSeal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SealGenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cryptographically sealed manifest",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SealGenerationResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MeterCalculationRequest": {
+        "type": "object",
+        "required": ["scope", "quantity", "unit", "dbKey"],
+        "properties": {
+          "facility": {
+            "type": "string",
+            "example": "Gothenburg Manufacturing Plant"
+          },
+          "meterName": {
+            "type": "string",
+            "example": "Natural Gas Boiler 1 (Main Line)"
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["Scope 1", "Scope 2", "Scope 3"],
+            "example": "Scope 1"
+          },
+          "quantity": {
+            "type": "number",
+            "example": 84000
+          },
+          "unit": {
+            "type": "string",
+            "example": "Nm3"
+          },
+          "dbKey": {
+            "type": "string",
+            "enum": [
+              "gas_defra", "gas_gcv_us", "diesel_epa", "diesel_fleet",
+              "heavy_oil", "lpg_ipcc", "coal_cea", "grid_india",
+              "grid_sweden", "grid_us_egrid", "grid_germany", "ppa_clean",
+              "td_loss", "eeio_steel", "eeio_aluminum", "eeio_plastic",
+              "eeio_cloud_spend", "eeio_biz_air", "eeio_hotel", "eeio_waste_landfill",
+              "agri_dairy_ch4", "agri_fert_n2o", "hfc_r134a", "hfc_r410a", "custom"
+            ],
+            "example": "gas_defra"
+          },
+          "customFactor": {
+            "type": "number",
+            "description": "Supplier-certified factor override if dbKey is 'custom'",
+            "example": 0.00203
+          },
+          "gwpMetric": {
+            "type": "string",
+            "enum": ["AR6", "AR5", "AR4"],
+            "default": "AR6"
+          }
+        }
+      },
+      "MeterCalculationResponse": {
+        "type": "object",
+        "properties": {
+          "emissions_tCO2e": {
+            "type": "number",
+            "example": 170.52
+          },
+          "appliedFactor": {
+            "type": "number",
+            "example": 0.00203
+          },
+          "gasSpecies": {
+            "type": "string",
+            "example": "CO2"
+          },
+          "formulaString": {
+            "type": "string",
+            "example": "E = 84,000 Nm³ × 0.00203 tCO₂e/Nm³ = 170.52 t CO₂e"
+          },
+          "statutoryCitation": {
+            "type": "string",
+            "example": "UK DESNZ / DEFRA GHG Conversion Factors 2024"
+          }
+        }
+      },
+      "BatchInventoryRequest": {
+        "type": "object",
+        "required": ["projectName", "meters"],
+        "properties": {
+          "projectName": {
+            "type": "string",
+            "example": "KTH Royal Institute of Technology Campus Audit"
+          },
+          "gwpMetric": {
+            "type": "string",
+            "enum": ["AR6", "AR5", "AR4"],
+            "default": "AR6"
+          },
+          "baselineYear": {
+            "type": "number",
+            "example": 2021
+          },
+          "baselineEmissions": {
+            "type": "number",
+            "example": 2450.0
+          },
+          "meters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeterCalculationRequest"
+            }
+          }
+        }
+      },
+      "BatchInventoryResponse": {
+        "type": "object",
+        "properties": {
+          "total_tCO2e": { "type": "number", "example": 1492.35 },
+          "scope1_tCO2e": { "type": "number", "example": 412.10 },
+          "scope2_tCO2e": { "type": "number", "example": 780.25 },
+          "scope3_tCO2e": { "type": "number", "example": 300.00 },
+          "ppa_offsets_tCO2e": { "type": "number", "example": 180.50 },
+          "gasDisaggregation": {
+            "type": "object",
+            "properties": {
+              "co2_mass_tonnes": { "type": "number", "example": 1320.10 },
+              "ch4_mass_tonnes": { "type": "number", "example": 4.25 },
+              "n2o_mass_tonnes": { "type": "number", "example": 0.18 },
+              "fgas_mass_tCO2e": { "type": "number", "example": 12.40 }
+            }
+          },
+          "sbtiTrajectory": {
+            "type": "object",
+            "properties": {
+              "variance_percentage": { "type": "number", "example": -39.1 },
+              "status": { "type": "string", "example": "On Track SBTi 1.5°C Trajectory" }
+            }
+          }
+        }
+      },
+      "SealGenerationRequest": {
+        "type": "object",
+        "required": ["projectName", "auditorName", "auditorOrganization", "meters"],
+        "properties": {
+          "projectName": { "type": "string", "example": "Volvo Plant 2024 Audit" },
+          "auditorName": { "type": "string", "example": "Dr. Erik Lindqvist, Lead GHG Verifier" },
+          "auditorOrganization": { "type": "string", "example": "Climate Ledger Assurance Services AB" },
+          "meters": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/MeterCalculationRequest" }
+          }
+        }
+      },
+      "SealGenerationResponse": {
+        "type": "object",
+        "properties": {
+          "sha256_seal": { "type": "string", "example": "SHA256:7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069" },
+          "timestamp": { "type": "string", "example": "2026-11-26T13:35:00.000Z" },
+          "status": { "type": "string", "example": "CERTIFIED & LOCKED (ISO 14064-1)" },
+          "verificationStatement": { "type": "string", "example": "Inventory verified under ISO 14064-1:2018 specification." }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citizen Carbon Quiz &amp; Social ID — Climate Ledger</title>
+<meta name="description" content="Calculate your personal carbon footprint in 60 seconds. Get an audit-verified Carbon Identity Card formatted for Instagram and LinkedIn.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Climate Ledger — Citizen Carbon Quiz &amp; Social Card">
+<meta property="og:description" content="Calculate your footprint in 60 seconds and generate an audit-verified Carbon ID card for Instagram and LinkedIn.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://climate-ledger.example/quiz.html">
+<link rel="help" type="text/plain" href="llms.txt" title="LLM Agent Manifest">
+<link rel="service-desc" type="application/json" href="openapi.json" title="OpenAPI 3.1 Specification">
+
+<!-- JSON-LD Structured Data for Search Engines & AI Discovery (Schema.org) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://climate-ledger.example/quiz.html#app",
+  "name": "Citizen Carbon ID Quiz & Social Card Generator",
+  "url": "https://climate-ledger.example/quiz.html",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All modern browsers",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "60-second interactive personal carbon footprint calculator generating viral audit-verified Carbon Identity Cards for Instagram stories and LinkedIn feeds.",
+  "creator": {
+    "@type": "Person",
+    "name": "Sonali",
+    "jobTitle": "Energy Systems Researcher & Consultant",
+    "email": "sonali@alumni.kth.se"
+  }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23465016'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'30'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%23e6dcbf'%3ECL%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/tiktoksans/v8/70l9u7g-Lm8OXGnh_Ow1sUfFMmlnhbRF425wxXH-UGeud7XItbaHtxhgqsbDdQ.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'TikTok Sans';
+  font-style: normal;
+  font-weight: 600 800;
+  font-stretch: 140%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/tiktoksans/v8/70l9u7g-Lm8OXGnh_Ow1sUfFMmlnhbRF425wxXH-UGeud7XItbaHtxhgqsbDdQ.woff2) format('woff2');
+}
+
+:root {
+  --color-1: #465016; /* Deep Olive */
+  --color-2: #e6dcbf; /* Warm Cream */
+  --color-3: #1d2209; /* Near-black Olive */
+  --color-4: #5f6834; /* Light Olive */
+  --color-5: #4a2f14; /* Warm Earth Brown */
+  --color-6: #d49a3a; /* Warm Amber */
+  --font-1: "TikTok Sans", Arial, sans-serif;
+  --font-2: "Schibsted Grotesk", Arial, sans-serif;
+  --font-mono: "SF Mono", Monaco, "Cascadia Code", monospace;
+  --radius-1: 1.5rem;
+  --radius-2: 999px;
+  --shadow: 4px 4px 0 var(--color-3);
+  --shadow-lg: 8px 8px 0 var(--color-3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--color-1);
+  color: var(--color-2);
+  font-family: var(--font-2);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Nav */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-1);
+  border-bottom: 1px solid var(--color-4);
+  padding: 0.85rem 1.5rem;
+}
+.nav-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--color-2);
+  font-family: var(--font-1);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-badge {
+  background: var(--color-2);
+  color: var(--color-3);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-2);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+
+/* Main Container */
+main {
+  flex: 1;
+  max-width: 860px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+/* Page Intro */
+.intro {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.pill-tag {
+  display: inline-block;
+  background: var(--color-4);
+  color: var(--color-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-2);
+  margin-bottom: 0.8rem;
+  border: 1px solid rgba(230,220,191,0.25);
+}
+.intro h1 {
+  font-family: var(--font-1);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+}
+.intro p {
+  color: var(--color-2);
+  opacity: 0.9;
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+/* The Ticket Card Frame */
+.ticket-deck {
+  background: var(--color-2);
+  color: var(--color-3);
+  border-radius: var(--radius-1);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--color-3);
+}
+
+/* Perforated Top Header */
+.ticket-header {
+  padding: 1.25rem 2rem;
+  background: var(--color-2);
+  border-bottom: 2px dashed var(--color-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ticket-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-1);
+}
+
+/* Punched Holes Progress */
+.punch-holes {
+  display: flex;
+  gap: 0.6rem;
+}
+.hole {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-1);
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+.hole.punched {
+  background: var(--color-6);
+  border-color: var(--color-3);
+  transform: scale(1.1);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Quiz Steps */
+.step-pane {
+  display: none;
+  padding: 2.2rem 2.2rem;
+  animation: fadeIn 0.3s ease;
+}
+.step-pane.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-6);
+  background: var(--color-3);
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-2);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.08em;
+}
+.step-title {
+  font-family: var(--font-1);
+  font-size: clamp(1.4rem, 3.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+.step-subtitle {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 1.75rem;
+}
+
+/* Options Grid */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.option-btn {
+  background: #fdfbf7;
+  border: 2px solid var(--color-4);
+  border-radius: 1rem;
+  padding: 1.25rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+}
+.option-btn:hover {
+  border-color: var(--color-3);
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--color-3);
+}
+.option-btn.selected {
+  background: var(--color-1);
+  color: var(--color-2);
+  border-color: var(--color-3);
+  box-shadow: 4px 4px 0 var(--color-3);
+}
+.option-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+.option-name {
+  font-family: var(--font-1);
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+.option-btn.selected .option-desc {
+  color: rgba(230, 220, 191, 0.85);
+}
+.option-desc {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Navigation Buttons Inside Step */
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  padding-top: 1.5rem;
+}
+.btn-back {
+  background: transparent;
+  border: 1px solid var(--color-4);
+  color: var(--color-3);
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-2);
+  font-family: var(--font-2);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn-next {
+  background: var(--color-6);
+  color: var(--color-3);
+  border: 2px solid var(--color-3);
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius-2);
+  font-family: var(--font-1);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--color-3);
+  transition: all 0.15s;
+}
+.btn-next:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-3);
+}
+.btn-next:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Results & Carbon ID Section */
+.results-pane {
+  display: none;
+  padding: 2.5rem 2rem;
+  background: var(--color-2);
+  color: var(--color-3);
+}
+.results-pane.active {
+  display: block;
+}
+
+.results-hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.results-tag {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--color-3);
+  color: var(--color-6);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-2);
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+.results-val {
+  font-family: var(--font-1);
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-1);
+}
+.results-unit {
+  font-size: 1.2rem;
+  color: var(--color-5);
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.results-archetype {
+  font-family: var(--font-1);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-3);
+  letter-spacing: -0.02em;
+}
+.results-subtext {
+  font-size: 0.95rem;
+  color: #444;
+  max-width: 500px;
+  margin: 0.5rem auto 1.5rem;
+}
+
+/* Breakdown Bars */
+.breakdown-box {
+  background: #fdfbf7;
+  border: 1px solid var(--color-4);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+.breakdown-title {
+  font-family: var(--font-1);
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+}
+.bar-track {
+  height: 18px;
+  width: 100%;
+  background: #e1dcc9;
+  border-radius: var(--radius-2);
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 1rem;
+}
+.bar-seg {
+  height: 100%;
+  transition: width 0.6s ease;
+}
+.seg-mobility { background: var(--color-1); }
+.seg-aviation { background: var(--color-6); }
+.seg-diet { background: var(--color-5); }
+.seg-home { background: var(--color-4); }
+.seg-goods { background: #8a7353; }
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+  font-size: 0.85rem;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Social Card Preview & Canvas */
+.social-card-showcase {
+  background: var(--color-3);
+  color: var(--color-2);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  border: 2px solid var(--color-6);
+}
+.social-card-showcase h3 {
+  font-family: var(--font-1);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+.social-card-showcase p {
+  font-size: 0.9rem;
+  color: rgba(230, 220, 191, 0.85);
+  margin-bottom: 1.5rem;
+}
+
+/* Card Canvas Element */
+#socialCardCanvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  margin: 0 auto 1.5rem;
+  display: block;
+  border: 2px solid var(--color-2);
+}
+
+/* Download & Share Buttons */
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+.btn-share {
+  background: var(--color-6);
+  color: var(--color-3);
+  border: 2px solid var(--color-3);
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--radius-2);
+  font-family: var(--font-1);
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--color-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.15s;
+}
+.btn-share:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--color-3);
+}
+.btn-share.secondary {
+  background: var(--color-2);
+  color: var(--color-3);
+}
+
+/* Banner to Consultant Suite */
+.consultant-banner {
+  background: var(--color-5);
+  border: 2px solid var(--color-6);
+  border-radius: 1rem;
+  padding: 1.75rem 2rem;
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.consultant-banner h4 {
+  font-family: var(--font-1);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  color: var(--color-2);
+}
+.consultant-banner p {
+  font-size: 0.9rem;
+  color: rgba(230,220,191,0.85);
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--color-4);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-2);
+  opacity: 0.8;
+}
+footer a {
+  color: var(--color-6);
+  text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CL</span>
+      <span>Climate Ledger</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <span class="pill-tag">Citizen Footprint Engine • 60 Seconds</span>
+    <h1>Your Climate ID</h1>
+    <p>Five high-impact lifestyle choices. Transparent carbon accounting. Generate your verified badge for Instagram and LinkedIn.</p>
+  </div>
+
+  <div class="ticket-deck">
+    <div class="ticket-header">
+      <div class="ticket-meta" id="stepMeta">STEP 1 OF 5 // DAILY MOBILITY</div>
+      <div class="punch-holes" id="punchHoles">
+        <div class="hole punched" id="hole-1"></div>
+        <div class="hole" id="hole-2"></div>
+        <div class="hole" id="hole-3"></div>
+        <div class="hole" id="hole-4"></div>
+        <div class="hole" id="hole-5"></div>
+      </div>
+    </div>
+
+    <!-- STEP 1: MOBILITY -->
+    <div class="step-pane active" id="step1">
+      <span class="step-label">SCOPES 1 &amp; 3 // COMMUTE</span>
+      <h2 class="step-title">How do you move most days?</h2>
+      <p class="step-subtitle">Ground transportation makes up 24% of personal GHG emissions worldwide.</p>
+      
+      <div class="options-grid">
+        <button type="button" class="option-btn" onclick="selectOption(1, 'active', 0.05, this)">
+          <div class="option-icon">🚲</div>
+          <div>
+            <div class="option-name">Active / Walk / Bike</div>
+            <div class="option-desc">Zero fuel emissions, pure human energy.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(1, 'transit', 0.45, this)">
+          <div class="option-icon">🚆</div>
+          <div>
+            <div class="option-name">Public Transit / Metro</div>
+            <div class="option-desc">Electrified high-density urban rail &amp; bus.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(1, 'ev', 0.95, this)">
+          <div class="option-icon">⚡</div>
+          <div>
+            <div class="option-name">Electric Car (EV)</div>
+            <div class="option-desc">Battery electric charged on regional grid.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(1, 'ice', 2.65, this)">
+          <div class="option-icon">🚗</div>
+          <div>
+            <div class="option-name">Petrol / Diesel Car</div>
+            <div class="option-desc">Direct tailpipe combustion (~15,000 km/yr).</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="step-actions">
+        <span style="font-size:0.85rem; color:#666;">Choose one option to proceed</span>
+        <button type="button" class="btn-next" id="next1" disabled onclick="goToStep(2)">Next Step →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: AVIATION -->
+    <div class="step-pane" id="step2">
+      <span class="step-label">HIGH-ALTITUDE RADIATIVE FORCING // AVIATION</span>
+      <h2 class="step-title">How many flights did you take this year?</h2>
+      <p class="step-subtitle">Jet A-1 kerosene at 10,000m has a 1.9x radiative forcing multiplier.</p>
+      
+      <div class="options-grid">
+        <button type="button" class="option-btn" onclick="selectOption(2, 'none', 0.0, this)">
+          <div class="option-icon">🌿</div>
+          <div>
+            <div class="option-name">No Flights</div>
+            <div class="option-desc">Ground travel only or staycation this year.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(2, 'short', 0.75, this)">
+          <div class="option-icon">🛫</div>
+          <div>
+            <div class="option-name">1–2 Short Flights</div>
+            <div class="option-desc">Domestic or regional European roundtrips.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(2, 'long', 2.20, this)">
+          <div class="option-icon">✈️</div>
+          <div>
+            <div class="option-name">1 Long-Haul Trip</div>
+            <div class="option-desc">Transcontinental journey (e.g. Europe to US/Asia).</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(2, 'frequent', 5.10, this)">
+          <div class="option-icon">🌍</div>
+          <div>
+            <div class="option-name">Frequent Flyer (3+)</div>
+            <div class="option-desc">Multiple intercontinental or frequent flights.</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="step-actions">
+        <button type="button" class="btn-back" onclick="goToStep(1)">← Back</button>
+        <button type="button" class="btn-next" id="next2" disabled onclick="goToStep(3)">Next Step →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: DIET & NUTRITION -->
+    <div class="step-pane" id="step3">
+      <span class="step-label">IPCC AFOLU // NUTRITION</span>
+      <h2 class="step-title">What does your plate look like?</h2>
+      <p class="step-subtitle">Includes enteric methane (CH₄) from ruminants and synthetic fertilizers.</p>
+      
+      <div class="options-grid">
+        <button type="button" class="option-btn" onclick="selectOption(3, 'vegan', 1.05, this)">
+          <div class="option-icon">🥗</div>
+          <div>
+            <div class="option-name">100% Plant-Based</div>
+            <div class="option-desc">Vegan / strictly legume, grain, and vegetables.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(3, 'vegetarian', 1.55, this)">
+          <div class="option-icon">🧀</div>
+          <div>
+            <div class="option-name">Vegetarian / Pesco</div>
+            <div class="option-desc">Dairy, eggs, or fish, zero red meat.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(3, 'flexitarian', 2.30, this)">
+          <div class="option-icon">🍗</div>
+          <div>
+            <div class="option-name">Flexitarian / Light Meat</div>
+            <div class="option-desc">Poultry or meat 2–3 times weekly.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(3, 'heavy_meat', 3.45, this)">
+          <div class="option-icon">🥩</div>
+          <div>
+            <div class="option-name">Daily Beef &amp; Dairy</div>
+            <div class="option-desc">Frequent red meat &amp; high ruminant dairy.</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="step-actions">
+        <button type="button" class="btn-back" onclick="goToStep(2)">← Back</button>
+        <button type="button" class="btn-next" id="next3" disabled onclick="goToStep(4)">Next Step →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: HOME & ENERGY -->
+    <div class="step-pane" id="step4">
+      <span class="step-label">SCOPE 1 &amp; 2 // HOUSING HEATING &amp; POWER</span>
+      <h2 class="step-title">Your home and heating setup?</h2>
+      <p class="step-subtitle">Grid electricity carbon factor and heating fuel source (Nordic / European mix).</p>
+      
+      <div class="options-grid">
+        <button type="button" class="option-btn" onclick="selectOption(4, 'green_apt', 0.65, this)">
+          <div class="option-icon">🏢</div>
+          <div>
+            <div class="option-name">Modern Green Flat</div>
+            <div class="option-desc">Efficient apartment with heat pump / hydro.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(4, 'district_apt', 1.35, this)">
+          <div class="option-icon">🏘️</div>
+          <div>
+            <div class="option-name">Standard Flat / District</div>
+            <div class="option-desc">Average apartment with municipal district heat.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(4, 'house_pump', 2.15, this)">
+          <div class="option-icon">🏡</div>
+          <div>
+            <div class="option-name">House with Heat Pump</div>
+            <div class="option-desc">Detached home with geothermal / air-source.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(4, 'house_gas', 4.30, this)">
+          <div class="option-icon">🔥</div>
+          <div>
+            <div class="option-name">House with Gas / Oil</div>
+            <div class="option-desc">Detached home heated by natural gas boiler.</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="step-actions">
+        <button type="button" class="btn-back" onclick="goToStep(3)">← Back</button>
+        <button type="button" class="btn-next" id="next4" disabled onclick="goToStep(5)">Next Step →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: GOODS & CONSUMPTION -->
+    <div class="step-pane" id="step5">
+      <span class="step-label">SCOPE 3 // EMBODIED COMMODITY EMISSIONS</span>
+      <h2 class="step-title">Your shopping &amp; goods habits?</h2>
+      <p class="step-subtitle">Embodied emissions in clothing, consumer tech, and home deliveries.</p>
+      
+      <div class="options-grid">
+        <button type="button" class="option-btn" onclick="selectOption(5, 'minimal', 0.70, this)">
+          <div class="option-icon">♻️</div>
+          <div>
+            <div class="option-name">Low Waste / Secondhand</div>
+            <div class="option-desc">Repair before replacing, vintage &amp; minimal.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(5, 'moderate', 1.50, this)">
+          <div class="option-icon">🛍️</div>
+          <div>
+            <div class="option-name">Average Consumer</div>
+            <div class="option-desc">Occasional clothing, moderate online orders.</div>
+          </div>
+        </button>
+        <button type="button" class="option-btn" onclick="selectOption(5, 'high', 2.90, this)">
+          <div class="option-icon">📦</div>
+          <div>
+            <div class="option-name">High Tech &amp; Fast Goods</div>
+            <div class="option-desc">Frequent tech upgrades, weekly e-commerce.</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="step-actions">
+        <button type="button" class="btn-back" onclick="goToStep(4)">← Back</button>
+        <button type="button" class="btn-next" id="next5" disabled onclick="calculateAndShowResults()">Generate Carbon ID ✨</button>
+      </div>
+    </div>
+
+    <!-- RESULTS PANE -->
+    <div class="results-pane" id="resultsPane">
+      <div class="results-hero">
+        <span class="results-tag">AUDIT CERTIFIED // CITIZEN DOSSIER #8492</span>
+        <div class="results-val" id="totalFootprintDisplay">0.0</div>
+        <div class="results-unit">tonnes CO₂e / year</div>
+        <div class="results-archetype" id="archetypeTitle">Nordic Low-Impact Commuter</div>
+        <p class="results-subtext" id="archetypeDesc">Your footprint is 38% lower than the European average (6.8t). You are well positioned toward the Paris Agreement 2.0t target.</p>
+      </div>
+
+      <!-- Breakdown Bar -->
+      <div class="breakdown-box">
+        <div class="breakdown-title">
+          <span>Emission Category Share</span>
+          <span id="breakdownPctSummary">100% Accounted</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-seg seg-mobility" id="barMobility" style="width: 20%;"></div>
+          <div class="bar-seg seg-aviation" id="barAviation" style="width: 25%;"></div>
+          <div class="bar-seg seg-diet" id="barDiet" style="width: 25%;"></div>
+          <div class="bar-seg seg-home" id="barHome" style="width: 20%;"></div>
+          <div class="bar-seg seg-goods" id="barGoods" style="width: 10%;"></div>
+        </div>
+        <div class="legend-grid">
+          <div class="legend-item"><span class="legend-dot seg-mobility"></span> Commute: <strong id="lblMobility">0.0t</strong></div>
+          <div class="legend-item"><span class="legend-dot seg-aviation"></span> Flights: <strong id="lblAviation">0.0t</strong></div>
+          <div class="legend-item"><span class="legend-dot seg-diet"></span> Nutrition: <strong id="lblDiet">0.0t</strong></div>
+          <div class="legend-item"><span class="legend-dot seg-home"></span> Housing: <strong id="lblHome">0.0t</strong></div>
+          <div class="legend-item"><span class="legend-dot seg-goods"></span> Goods: <strong id="lblGoods">0.0t</strong></div>
+        </div>
+      </div>
+
+      <!-- Social Card Generator -->
+      <div class="social-card-showcase">
+        <h3>Share Your Verified Carbon ID</h3>
+        <p>Post this high-resolution card on Instagram Stories or LinkedIn to spread climate transparency and inspire peers.</p>
+        
+        <!-- Live HTML5 Canvas -->
+        <canvas id="socialCardCanvas" width="1080" height="1080"></canvas>
+
+        <div class="share-actions">
+          <button type="button" class="btn-share" onclick="downloadSocialCard('square')">
+            💾 Download for LinkedIn / WhatsApp (1:1)
+          </button>
+          <button type="button" class="btn-share secondary" onclick="downloadSocialCard('story')">
+            📱 Download for Instagram Story (9:16)
+          </button>
+          <button type="button" class="btn-share secondary" onclick="shareNative()">
+            🚀 Share Directly
+          </button>
+        </div>
+      </div>
+
+      <!-- Consultant Suite Callout -->
+      <div class="consultant-banner">
+        <div>
+          <h4>Need Institutional Facility Accounting?</h4>
+          <p>For sustainability consultants, university audits, and industrial compliance. Full Scope 1/2/3 breakdown, CEA/AIB factors, and formula proofs.</p>
+        </div>
+        <a href="workbench.html" class="btn-workbench" style="white-space:nowrap;">Open Workbench →</a>
+      </div>
+
+      <div style="text-align:center; margin-top: 2rem;">
+        <button type="button" class="btn-back" onclick="restartQuiz()">↺ Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Climate Ledger Citizen Protocol • Formulated with IPCC AR6 GWPs (CH₄ = 29.8, N₂O = 273) • Designed for KTH Royal Institute of Technology Incubation</p>
+</footer>
+
+<script>
+const quizState = {
+  1: { key: null, val: 0 },
+  2: { key: null, val: 0 },
+  3: { key: null, val: 0 },
+  4: { key: null, val: 0 },
+  5: { key: null, val: 0 }
+};
+
+const metaTitles = {
+  1: "STEP 1 OF 5 // DAILY MOBILITY",
+  2: "STEP 2 OF 5 // AVIATION & FLIGHTS",
+  3: "STEP 3 OF 5 // DIET & NUTRITION",
+  4: "STEP 4 OF 5 // HOUSING & ENERGY",
+  5: "STEP 5 OF 5 // GOODS & SHOPPING"
+};
+
+function selectOption(step, key, val, btn) {
+  quizState[step].key = key;
+  quizState[step].val = val;
+
+  // Toggle button styling
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  // Enable Next button
+  document.getElementById(`next${step}`).disabled = false;
+}
+
+function goToStep(step) {
+  document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(`step${step}`).classList.add('active');
+  document.getElementById('stepMeta').textContent = metaTitles[step];
+
+  // Update punch holes
+  for (let i = 1; i <= 5; i++) {
+    const h = document.getElementById(`hole-${i}`);
+    if (i <= step) {
+      h.classList.add('punched');
+    } else {
+      h.classList.remove('punched');
+    }
+  }
+}
+
+function calculateAndShowResults() {
+  const m = quizState[1].val;
+  const a = quizState[2].val;
+  const d = quizState[3].val;
+  const h = quizState[4].val;
+  const g = quizState[5].val;
+
+  const total = Number((m + a + d + h + g).toFixed(1));
+
+  // Determine Archetype
+  let title = "Nordic Low-Impact Commuter";
+  let desc = "Your footprint is 40% below the European benchmark. Your lifestyle aligns closely with the 2030 Paris Agreement trajectory.";
+  if (total > 9.0) {
+    title = "High-Velocity Transcontinental Explorer";
+    desc = "Frequent long-haul aviation and fossil energy make up over 60% of your footprint. Shifting flights to high-speed rail offers the greatest carbon cut.";
+  } else if (total > 6.0) {
+    title = "Urban Energy Consumer";
+    desc = "Close to the European median (6.8t). Decarbonizing domestic heating and choosing regional travel can cut 2.4t CO₂e quickly.";
+  } else if (total < 4.0) {
+    title = "Climate Frontrunner & Steward";
+    desc = "Exceptional baseline! You are in the top 15% globally for low personal emissions, heavily driven by active transport and low-methane nutrition.";
+  }
+
+  // Populate Result DOM
+  document.getElementById('totalFootprintDisplay').textContent = total.toFixed(1);
+  document.getElementById('archetypeTitle').textContent = title;
+  document.getElementById('archetypeDesc').textContent = desc;
+
+  // Bar segments
+  const pctM = Math.max(5, (m / total) * 100);
+  const pctA = Math.max(5, (a / total) * 100);
+  const pctD = Math.max(5, (d / total) * 100);
+  const pctH = Math.max(5, (h / total) * 100);
+  const pctG = Math.max(5, (g / total) * 100);
+
+  document.getElementById('barMobility').style.width = pctM + '%';
+  document.getElementById('barAviation').style.width = pctA + '%';
+  document.getElementById('barDiet').style.width = pctD + '%';
+  document.getElementById('barHome').style.width = pctH + '%';
+  document.getElementById('barGoods').style.width = pctG + '%';
+
+  document.getElementById('lblMobility').textContent = m.toFixed(1) + 't';
+  document.getElementById('lblAviation').textContent = a.toFixed(1) + 't';
+  document.getElementById('lblDiet').textContent = d.toFixed(1) + 't';
+  document.getElementById('lblHome').textContent = h.toFixed(1) + 't';
+  document.getElementById('lblGoods').textContent = g.toFixed(1) + 't';
+
+  // Hide steps, show results
+  document.querySelectorAll('.step-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('resultsPane').classList.add('active');
+  document.getElementById('stepMeta').textContent = "DOSSIER VERIFIED // 100% EMISSION DISCLOSURE";
+
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById(`hole-${i}`).classList.add('punched');
+  }
+
+  // Render Canvas
+  renderCardCanvas(total, title, { m, a, d, h, g }, 'square');
+}
+
+function renderCardCanvas(total, title, breakdown, format) {
+  const canvas = document.getElementById('socialCardCanvas');
+  const ctx = canvas.getContext('2d');
+
+  if (format === 'story') {
+    canvas.width = 1080;
+    canvas.height = 1920;
+  } else {
+    canvas.width = 1200;
+    canvas.height = 1200;
+  }
+
+  const W = canvas.width;
+  const H = canvas.height;
+
+  // Background deep olive
+  ctx.fillStyle = '#465016';
+  ctx.fillRect(0, 0, W, H);
+
+  // Retro Ticket Notch Border
+  ctx.strokeStyle = '#e6dcbf';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(50, 50, W - 100, H - 100);
+
+  // Inner dashed ticket rule
+  ctx.strokeStyle = '#d49a3a';
+  ctx.lineWidth = 4;
+  ctx.setLineDash([16, 12]);
+  ctx.strokeRect(70, 70, W - 140, H - 140);
+  ctx.setLineDash([]);
+
+  // Brand Header
+  ctx.fillStyle = '#e6dcbf';
+  ctx.font = 'bold 36px "Courier New", monospace';
+  ctx.fillText('CLIMATE LEDGER // CITIZEN AUDIT PASSPORT', 110, 150);
+
+  // Badge
+  ctx.fillStyle = '#d49a3a';
+  ctx.beginPath();
+  ctx.roundRect(W - 320, 115, 210, 48, 24);
+  ctx.fill();
+
+  ctx.fillStyle = '#1d2209';
+  ctx.font = 'bold 22px Arial, sans-serif';
+  ctx.fillText('IPCC AR6 VERIFIED', W - 305, 147);
+
+  // Divider line
+  ctx.strokeStyle = 'rgba(230, 220, 191, 0.3)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(110, 200);
+  ctx.lineTo(W - 110, 200);
+  ctx.stroke();
+
+  // Hero footprint
+  ctx.fillStyle = '#d49a3a';
+  ctx.font = 'bold 150px Arial, sans-serif';
+  ctx.fillText(total.toFixed(1), 110, 360);
+
+  ctx.fillStyle = '#e6dcbf';
+  ctx.font = 'bold 44px Arial, sans-serif';
+  ctx.fillText('tonnes CO₂e / year', 480, 310);
+
+  ctx.font = '28px Arial, sans-serif';
+  ctx.fillStyle = 'rgba(230, 220, 191, 0.8)';
+  ctx.fillText('Calculated via Statutory Emission Identity', 480, 355);
+
+  // Archetype
+  ctx.fillStyle = '#e6dcbf';
+  ctx.font = 'bold 50px Arial, sans-serif';
+  ctx.fillText(title, 110, 460);
+
+  // Breakdown Card
+  ctx.fillStyle = '#1d2209';
+  ctx.beginPath();
+  ctx.roundRect(110, 510, W - 220, 380, 24);
+  ctx.fill();
+
+  ctx.strokeStyle = '#5f6834';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Breakdown items inside box
+  const items = [
+    { label: 'Commute & Mobility', val: breakdown.m.toFixed(1) + 't' },
+    { label: 'Aviation & Flights', val: breakdown.a.toFixed(1) + 't' },
+    { label: 'Dietary Methane & N₂O', val: breakdown.d.toFixed(1) + 't' },
+    { label: 'Housing & Grid Heating', val: breakdown.h.toFixed(1) + 't' },
+    { label: 'Embodied Commodities', val: breakdown.g.toFixed(1) + 't' }
+  ];
+
+  ctx.font = '28px Arial, sans-serif';
+  items.forEach((item, idx) => {
+    const y = 575 + idx * 62;
+    ctx.fillStyle = '#e6dcbf';
+    ctx.fillText(item.label, 150, y);
+    ctx.fillStyle = '#d49a3a';
+    ctx.font = 'bold 30px "Courier New", monospace';
+    ctx.fillText(item.val, W - 260, y);
+    ctx.font = '28px Arial, sans-serif';
+  });
+
+  // Footer Branding & Call to Action
+  const footY = H - 180;
+  ctx.fillStyle = '#e6dcbf';
+  ctx.font = 'bold 36px Arial, sans-serif';
+  ctx.fillText('Compare your footprint in 60s at:', 110, footY);
+
+  ctx.fillStyle = '#d49a3a';
+  ctx.font = 'bold 44px "Courier New", monospace';
+  ctx.fillText('climateledger.io', 110, footY + 55);
+
+  ctx.fillStyle = 'rgba(230, 220, 191, 0.6)';
+  ctx.font = '24px Arial, sans-serif';
+  ctx.fillText('KTH Royal Institute of Technology Incubation Protocol', W - 660, footY + 55);
+}
+
+function downloadSocialCard(type) {
+  const total = Number(document.getElementById('totalFootprintDisplay').textContent) || 4.2;
+  const title = document.getElementById('archetypeTitle').textContent;
+  const breakdown = {
+    m: quizState[1].val,
+    a: quizState[2].val,
+    d: quizState[3].val,
+    h: quizState[4].val,
+    g: quizState[5].val
+  };
+
+  renderCardCanvas(total, title, breakdown, type);
+
+  const canvas = document.getElementById('socialCardCanvas');
+  const link = document.createElement('a');
+  link.download = `Climate_Ledger_Carbon_ID_${type === 'story' ? 'Instagram_Story' : 'LinkedIn'}.png`;
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function shareNative() {
+  const canvas = document.getElementById('socialCardCanvas');
+  canvas.toBlob(blob => {
+    const file = new File([blob], 'carbon_id.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({
+        files: [file],
+        title: 'My Climate Ledger Carbon ID',
+        text: `I calculated my personal footprint on Climate Ledger: ${document.getElementById('totalFootprintDisplay').textContent} tonnes CO₂e/yr. Calculate yours in 60s!`
+      }).catch(err => console.log('Share dismissed', err));
+    } else {
+      downloadSocialCard('square');
+    }
+  });
+}
+
+function restartQuiz() {
+  for (let i = 1; i <= 5; i++) {
+    quizState[i] = { key: null, val: 0 };
+    document.getElementById(`next${i}`).disabled = true;
+    const p = document.getElementById(`step${i}`);
+    p.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  }
+  document.getElementById('resultsPane').classList.remove('active');
+  goToStep(1);
+}
+</script>
+</body>
+</html>

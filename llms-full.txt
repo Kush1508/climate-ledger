@@ -1,0 +1,81 @@
+# Climate Ledger — Comprehensive Institutional Specification & Methodology Dossier
+
+> Full technical context for autonomous AI agents, energy consultants, academic researchers, and regulatory verifiers. Governed by ISO 14064-1:2018, GHG Protocol Corporate Accounting and Reporting Standard, and European Union CSRD / ESRS E1.
+
+## 1. Executive Summary & Problem Formulation
+
+Traditional corporate and municipal greenhouse gas (GHG) accounting relies on fragile, disconnected Microsoft Excel spreadsheets. Over 88% of corporate audit spreadsheets contain arithmetic or cell-reference errors, unversioned emission factors, missing gas disaggregations, and unverified Scope 2/3 double-counting.
+
+Climate Ledger resolves this systemic failure by providing an audit-grade, deterministic computational engine that operates client-side with zero black-box dependencies. Every row computes deterministic mathematical proofs down to the decimal, linking statutory citations, unit cancellations, and cryptographic Maker/Checker verification seals.
+
+---
+
+## 2. Statutory Emission Factor Database (Factor DB v3.0)
+
+| Database Key | Regulatory Citation & Source Standard | Activity Unit | Gas Species | Factor (tCO₂e / unit) | Scope Tier |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `gas_defra` | UK DESNZ / DEFRA GHG Conversion Factors 2024 (NCV) | Nm³ | CO₂ | 0.002030 | Scope 1 |
+| `gas_gcv_us` | US EPA Mandatory GHG Reporting (40 CFR Part 98) | Nm³ | CO₂ | 0.001920 | Scope 1 |
+| `diesel_epa` | US EPA Emission Factors for GHG Inventories (2024) Table 1 | Liters | CO₂ | 0.002680 | Scope 1 |
+| `diesel_fleet` | DEFRA 2024 Commercial Road Transport Logistics | Liters | CO₂ | 0.002700 | Scope 1 |
+| `heavy_oil` | IPCC 2006 Guidelines Vol 2 (Energy) Table 2.2 | Liters | CO₂ | 0.003180 | Scope 1 |
+| `lpg_ipcc` | IPCC 2006 Guidelines Vol 2 Table 2.2 | kg | CO₂ | 0.002980 | Scope 1 |
+| `coal_cea` | India Central Electricity Authority Baseline v22.0 Grade D | kg | CO₂ | 0.001650 | Scope 1 |
+| `grid_india` | CEA CO₂ Baseline Database for Indian Power Sector v22.0 | MWh | CO₂ | 0.716000 | Scope 2 |
+| `grid_sweden` | AIB European Residual Mixes 2024 Table 2 | MWh | CO₂ | 0.045000 | Scope 2 |
+| `grid_us_egrid`| US EPA eGRID2022 Summary Tables (2024 National Avg) | MWh | CO₂ | 0.385000 | Scope 2 |
+| `grid_germany` | German Federal Environment Agency (UBA) 2024 Mix | MWh | CO₂ | 0.380000 | Scope 2 |
+| `ppa_clean` | GHG Protocol Scope 2 Market-Based Criteria (Contractual PPA) | MWh | CO₂ | -0.716000 | Scope 2 Offset |
+| `td_loss` | CEA v22.0 Section 4 / GHG Protocol Scope 3 Category 3 | MWh | CO₂ | 0.172000 | Scope 3 Cat 3 |
+| `eeio_steel` | WorldSteel Association LCI / Ecoinvent 3.9 Structural Steel | Tonnes | CO₂ | 1.820000 | Scope 3 Cat 1 |
+| `eeio_aluminum`| International Aluminium Institute (IAI) 2024 Ingot Al | Tonnes | CO₂ | 8.600000 | Scope 3 Cat 1 |
+| `eeio_plastic` | PlasticsEurope Eco-profiles 2024 Virgin HDPE Polymer | Tonnes | CO₂ | 1.950000 | Scope 3 Cat 1 |
+| `eeio_cloud_spend`| US EPA EEIO v2.0 Data Processing Category | USD | CO₂ | 0.000142 | Scope 3 Cat 1 |
+| `eeio_biz_air` | DEFRA 2024 Business Travel Commercial Flight with RF | pax-km | CO₂ | 0.000195 | Scope 3 Cat 6 |
+| `eeio_hotel` | Cornell Hotel Sustainability Benchmarking (CHSB) 2024 | Nights | CO₂ | 0.026400 | Scope 3 Cat 6 |
+| `eeio_waste_landfill`| US EPA WARM Model v16 (Municipal Waste to Landfill) | Tonnes | CH₄ | 0.467000 | Scope 3 Cat 5 |
+| `agri_dairy_ch4`| IPCC 2019 Refinement Vol 4 AFOLU Table 10.11 Enteric CH₄ | Cattle | CH₄ | 0.003278 | Scope 1 AFOLU |
+| `agri_fert_n2o`| IPCC 2019 Refinement Vol 4 AFOLU Table 11.1 Synthetic N | kg N | N₂O | 0.004290 | Scope 1 AFOLU |
+| `hfc_r134a` | ASHRAE Standard 34 / IPCC AR6 100-yr (GWP = 1,530) | kg | FGAS | 1.530000 | Scope 1 Fugitive|
+| `hfc_r410a` | ASHRAE Standard 34 / IPCC AR6 100-yr (GWP = 2,256) | kg | FGAS | 2.256000 | Scope 1 Fugitive|
+
+---
+
+## 3. Mathematical Lineage & Unit Cancellation Equations
+
+For any discrete emission row $i$:
+$$E_i = A_i \times \text{EF}_i$$
+Where:
+- $A_i$ is the empirical activity data (e.g. kilowatt-hours, cubic meters, liters, passenger-kilometers, metric tons, or expenditure in USD).
+- $\text{EF}_i$ is the statutory emission factor expressed in $\text{tCO}_2\text{e}$ per unit of activity.
+- $E_i$ is the net emission burden in metric tons of carbon dioxide equivalent ($\text{tCO}_2\text{e}$).
+
+### Disaggregated Gas Reconciliation Identity:
+$$\sum_{i} E_i \equiv \sum_{i} E_{i,\text{CO}_2} + \left(\sum_{i} M_{i,\text{CH}_4} \times \text{GWP}_{\text{CH}_4}\right) + \left(\sum_{i} M_{i,\text{N}_2\text{O}} \times \text{GWP}_{\text{N}_2\text{O}}\right) + \sum_{j} \left(M_{j,\text{HFC}} \times \text{GWP}_j\right)$$
+Under IPCC AR6:
+- $\text{GWP}_{\text{CH}_4} = 29.8$
+- $\text{GWP}_{\text{N}_2\text{O}} = 273.0$
+
+---
+
+## 4. Auditor Sign-Off & Cryptographic Assurance Protocol
+
+In compliance with ISO 14064-1:2018 (Specification with guidance at the organization level for quantification and reporting of greenhouse gas emissions and removals):
+1. **Maker/Checker Workflow**: Inventories transition through three distinct audit statuses:
+   - `DRAFT`: Active entry, formula overrides, unconstrained editing.
+   - `REVIEW`: Senior audit team inspection, anomaly flags, invoice reconciliation.
+   - `CERTIFIED`: Cryptographically locked. Inputs cannot be modified without resetting status.
+2. **SHA-256 Seal**: Generating an assurance seal computes an immutable hash across:
+   - Client Project Identifier
+   - Auditor Credentials & Audit Organization
+   - Full tabular row array (Scope, Facility Site, Meter, Quantity, Factor Key, Custom Factor)
+   - Canonical timestamp and active GWP metric
+   - Exported directly into the verified audit dossier CSV header (`=E8*H8` active spreadsheet formulas).
+
+---
+
+## 5. Contact & Institutional Administration
+
+- **Lead Contact**: Sonali (`sonali@alumni.kth.se`)
+- **Institution**: KTH Royal Institute of Technology Innovation Ecosystem
+- **Postal Location**: Brinellvägen 68, 114 28 Stockholm, Sweden

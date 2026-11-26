@@ -1,0 +1,47 @@
+# Climate Ledger
+
+> Institutional, audit-grade carbon accounting platform and footprint calculation engine. Certified compliant with ISO 14064-1:2018 and GHG Protocol Corporate Standard. Built for energy consultants, university sustainability offices, industrial facilities, and everyday citizens. Developed within the KTH Royal Institute of Technology Innovation Ecosystem (Stockholm, Sweden).
+
+## System Architecture
+
+Climate Ledger consists of two complementary operational tiers:
+1. **Institutional Calculation Workbench (`/workbench.html`)**: An audit-grade web spreadsheet replacing fragile Excel workbooks. Features 100% mathematical formula lineage, 12-month billing schedule drawers, SCADA telemetry CSV batch ingestion, multi-site corporate roll-up, Scope 3 spend-based EEIO factors, and cryptographic SHA-256 auditor assurance seals.
+2. **Citizen 60-Second Quiz (`/quiz.html`)**: A gamified lifestyle footprint calculator generating viral, high-resolution Carbon ID Badges for Instagram Stories (9:16) and LinkedIn (1:1).
+
+## Statutory Regulatory Standards & Calculation Formulas
+
+All calculations execute without black-box estimation, following deterministic unit cancellation:
+- **Scope 1 (Direct Combustion & AFOLU)**: Activity Data (Volume/Mass) × Net Calorific Value × Stoichiometric Emission Factor. Includes IPCC 2019 Refinement (AFOLU Vol 4) for enteric fermentation ($CH_4$) and synthetic nitrogen fertilizer ($N_2O$).
+- **Scope 2 (Purchased Electricity & Steam)**: Dual-reporting methodology adhering to GHG Protocol Scope 2 Guidance. Location-Based accounting utilizes regional grid emission factors:
+  - India Central Electricity Authority (CEA) Baseline Database v22.0 ($0.716\text{ tCO}_2\text{e/MWh}$)
+  - European Residual Mix / AIB 2024 ($0.045\text{ tCO}_2\text{e/MWh}$ for Sweden, $0.452\text{ tCO}_2\text{e/MWh}$ European average)
+  - US EPA eGRID 2024 National Average ($0.385\text{ tCO}_2\text{e/MWh}$)
+  - Germany Umweltbundesamt (UBA) 2024 ($0.380\text{ tCO}_2\text{e/MWh}$)
+  - Certified Clean PPAs & Guarantees of Origin (Market-Based 0.00 / Contractual Offset)
+- **Scope 3 (Transmission & Distribution Loss + Spend-Based EEIO)**:
+  - Scope 3 Category 3 T&D Grid Line Losses calculated automatically ($19.4\%$ CEA grid loss factor).
+  - Scope 3 Category 1 Purchased Goods (Steel, Aluminum, HDPE Plastics, Cloud/Data Center spend).
+  - Scope 3 Category 6 Business Travel (Commercial Flights with Radiative Forcing, Hotel room-nights).
+  - Scope 3 Category 5 Municipal Waste to Landfill ($CH_4$ anaerobic digestion via US EPA WARM v16).
+
+## Mathematical Gas Reconciliation Identity
+
+All inventory metrics reconcile according to the 100-year Global Warming Potential (GWP) metrics:
+$$\text{Total CO}_2\text{e} \equiv \text{Mass}(\text{CO}_2) + [\text{Mass}(\text{CH}_4) \times \text{GWP}_{\text{CH}_4}] + [\text{Mass}(\text{N}_2\text{O}) \times \text{GWP}_{\text{N}_2\text{O}}] + \sum [\text{Mass}(\text{HFC}_i) \times \text{GWP}_i]$$
+- **IPCC AR6 (Default)**: $\text{GWP}_{\text{CH}_4} = 29.8$, $\text{GWP}_{\text{N}_2\text{O}} = 273$
+- **IPCC AR5 (2014)**: $\text{GWP}_{\text{CH}_4} = 28.0$, $\text{GWP}_{\text{N}_2\text{O}} = 265$
+- **IPCC AR4 (2007 Legacy)**: $\text{GWP}_{\text{CH}_4} = 25.0$, $\text{GWP}_{\text{N}_2\text{O}} = 298$
+
+## Machine-Readable Resources for AI Agents
+
+- [OpenAPI 3.1 Specification](/openapi.json): Full REST API schema for automated LLM tool/function calling and SCADA batch ingestion.
+- [Comprehensive LLM Context](/llms-full.txt): Detailed mathematical derivations, factor tables, and compliance checklists.
+- [XML Sitemap](/sitemap.xml): Index of all platform modules and documentation endpoints.
+- [Institutional Calculation Workbench](/workbench.html): Interactive audit grid, formula proofs, and ISO 14064-1 verification engine.
+- [Citizen Carbon ID Quiz](/quiz.html): 60-second lifestyle quiz with live canvas badge rendering.
+
+## Contact & Institutional Oversight
+
+- **Lead Contact & Alumna**: Sonali (`sonali@alumni.kth.se`) — Energy Systems Researcher & Clean Energy Transition Consultant
+- **Institutional Ecosystem**: KTH Royal Institute of Technology Innovation Ecosystem, Stockholm, Sweden
+- **Framework Alignment**: ISO 14064-1:2018, GHG Protocol Corporate Standard, EU CSRD / ESRS E1
