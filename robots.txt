@@ -42,4 +42,4 @@ User-agent: Diffbot
 Allow: /
 
 # Sitemap Indexing
-Sitemap: https://climate-ledger.example/sitemap.xml
+Sitemap: https://carbonfootprintcalculatorv1.vercel.app/sitemap.xml
